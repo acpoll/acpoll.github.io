@@ -1,0 +1,9 @@
+# Leave empty until the public details and video IDs are ready.
+authors: []
+affiliations: []
+arxiv_url: ""
+overview_youtube_id: "LRpyznBYqYU"
+# Each clip accepts youtube_id, title, and caption (including playback speed).
+real_world_clips: []
+simulation_clips: []
+optimization_clips: []

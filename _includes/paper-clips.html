@@ -1,0 +1,8 @@
+{% for clip in include.clips %}
+  {% if clip.youtube_id and clip.youtube_id != empty %}
+    <figure class="demo-clip">
+      <iframe class="video-player" src="https://www.youtube-nocookie.com/embed/{{ clip.youtube_id | url_encode }}" title="{{ clip.title | escape }}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <figcaption><strong>{{ clip.title | escape }}</strong>{% if clip.caption %} — {{ clip.caption | escape }}{% endif %}</figcaption>
+    </figure>
+  {% endif %}
+{% endfor %}
