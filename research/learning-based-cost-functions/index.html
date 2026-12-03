@@ -33,13 +33,13 @@ match simulation results, with the GradPlanner succeeding in the narrow U-shape.
   <h2 id="abstract-title">Abstract</h2>
   <div class="reading-width">
     <p>Navigation through confined terrains, such as narrow corridors or cluttered environments, poses a significant challenge for trajectory planners. Both gradient- and sampling-based planners depend on carefully tuned, terrain-aware cost functions to avoid local minima. However, designing such terms manually is brittle, environment-specific, and hard to scale.</p>
-    <p>In this work, we present a gradient-based planner that backpropagates through a learned, differentiable Forward Dynamics Model (FDM) to optimize finite-horizon action sequences for a legged robot. To reduce sensitivity to local minima without manual cost design, we introduce an Iterations-to-go (<em>I2G</em>) model, a small neural network that predicts the number of solver iterations remaining until successful convergence, given the initial trajectory, a height scan, and the goal. We use <em>I2G</em> as an auxiliary objective and differentiate it with respect to the action sequence, providing a geometry-conditioned optimization signal. <em>I2G</em> is trained without manual labels, but rather, they are automatically derived from the planner’s optimization traces.</p>
+    <p>In this work, we present a gradient-based planner that backpropagates through a learned, differentiable Forward Dynamics Model (FDM) to optimize finite-horizon action sequences for a legged robot. To reduce sensitivity to local minima without manual cost design, we introduce an Iterations-to-go (<em>I2G</em>) model, a small neural network that predicts the number of solver iterations remaining until successful convergence, given the initial trajectory, a height scan, and the goal. We use <em>I2G</em> as an auxiliary objective and differentiate it with respect to the action sequence, providing a geometry-conditioned optimization signal. <em>I2G</em> is trained without manual labels, but rather, they are automatically derived from the planner's optimization traces.</p>
     <p>On simulation and real-world datasets, our method improves open-loop success on hard-to-reach goals by up to 54% over Model Predictive Path Integral Control (MPPI) and up to 26% over the improved Cross Entropy Method (iCEM) at a 250-iteration budget. In closed-loop simulation deployment in confined scenarios, the <em>GradPlanner</em> with <em>I2G</em> outperforms MPPI. We additionally verify this behavior on a real robot in two example scenarios. Our results suggest that optimizer-derived self-supervision is a viable and principled alternative to hand-crafted cost engineering in confined terrain navigation.</p>
-    <h3>Three contributions</h3>
+    <h3>Core contributions</h3>
     <ul class="contributions">
-      <li><strong>Differentiable planning.</strong> A GradPlanner based on a differentiable forward dynamics model for quadrupedal robots..</li>
-      <li><strong>Self-supervised cost learning.</strong> A self-supervised I2G framework that learns the underlying cost landscape directly from the gradient planner’s optimization history.</li>
-      <li><strong>Evaluation from planning to deployment.</strong> Benchmarking against SOTA sampling-based methods, showing superior open-loop performance by up to 54% (MPPI) and 26% (iCEM), with improved performance in closed-loop navigation within selected challenging, confined scenarios, including real-world examples with on-edge deployment.</li>
+      <li><strong>Differentiable path planning:</strong> A GradPlanner based on a differentiable forward dynamics model for quadrupedal robots.</li>
+      <li><strong>Self-supervised cost learning:</strong> A self-supervised I2G framework that learns the underlying cost landscape directly from the gradient planner's optimization history.</li>
+      <li><strong>Evaluation in simulation and on hardware:</strong> Benchmarking against SOTA sampling-based methods, showing superior open-loop performance by up to 54% (MPPI) and 26% (iCEM), with improved performance in closed-loop navigation within selected challenging, confined scenarios, including real-world examples with on-edge deployment.</li>
     </ul>
   </div>
 </section>
@@ -51,60 +51,87 @@ match simulation results, with the GradPlanner succeeding in the narrow U-shape.
     <figcaption> Framework overview. (a) The planner backpropagates the loss through FDM and I2G model to iteratively refine the action sequence. (b) Optimization traces for height-scan-goal pairs train I2G for the next epoch; after the first epoch, I2G contributes to the planner loss.</figcaption>
   </figure>
   <ol class="method-steps reading-width">
-    <li><h3>Plan through differentiable dynamics</h3><p>A fixed FDM predicts robot poses and failure risks from observations and candidate actions. GradPlanner backpropagates the planning loss to refine the action sequence.</p></li>
-    <li><h3>Turn solver behavior into supervision</h3><p>Each snapshot in a successful optimization trace is labeled with the iterations remaining until convergence. Unsuccessful traces receive the iteration limit. These labels describe solver progress without manual annotation.</p></li>
-    <li><h3>Learn an auxiliary objective</h3><p>I2G predicts remaining optimization effort from a trajectory, height scan, and goal. Training regenerates traces as the learned objective changes the planner’s behavior.</p></li>
-    <li><h3>Use the learned gradients</h3><p>At deployment, the trained I2G model supplies additional geometry-conditioned gradients during action refinement. It supplements the planning objective; the FDM still provides the dynamics predictions.</p></li>
+    <li><h3>Gradient-based planner framework</h3><p> <em>GradPlanner</em> iteratively refines action sequences by backpropagating through a fixed, differentiable Forward Dynamics Model (FDM) introduced by <a href="https://roboticsproceedings.org/rss21/p001.html" title="Learned Perceptive Forward Dynamics Model for Safe and Platform-aware Robotic Navigation">Roth et al. (RSS 2025)</a>, which also predicts collision probabilities.</p></li>
+    <li><h3>Extract dense supervision data from optimization traces</h3><p>For an optimization trace that successfully converges (iteration $k_{conv}$), each intermediate trajectory at iteration k can be labeled by its remaining optimization iterations  $k_{conv}-k$. This provides a complementary, dense, and automatically generated label that encodes the inherent ”difficulty” of the planning problem at that specific intermediate state.</p></li>
+    <li><h3>Learn an Iterations-to-go (I2G) model</h3><p>Conditioned on the environment and the robot's initial state, the model learns to capture the I2G cost landscape.</p></li>
+    <li><h3>Deploy with I2G auxiliary objective</h3><p>At deployment, the trained I2G model supplies additional geometry-aware gradients during action refinement, which improves performance in confined scenarios.</p></li>
   </ol>
 </section>
 
 <section id="results" aria-labelledby="results-title">
   <h2 id="results-title">Results</h2>
-  <div class="reading-width">
-    <p>In the open-loop simulation benchmark, GradPlanner with I2G achieves a higher success rate than MPPI and iCEM at the larger iteration budgets shown below. The learned cost also improves on GradPlanner without I2G from around 40 iterations onward.</p>
-  </div>
-  <figure>
-    <a href="{{ media }}results.png" aria-label="Open full-resolution planner success-rate plots"><img src="{{ media }}results.png" alt="Success rates over iteration budget and population size. GradPlanner with I2G leads at 250 iterations and improves on the variant without I2G." loading="lazy" width="2200" height="874"></a>
-    <figcaption>Left: iteration-budget comparison with default populations of 512 for MPPI and iCEM, and 20 for GradPlanner. Right: population-size comparison at 40 iterations. These are iteration-budget comparisons, not equal wall-clock-time measurements.</figcaption>
-  </figure>
-  <div class="reading-width">
-    <p class="figure-note">The benchmark combines the default and maze simulation test datasets after removing easy goals—those reached by the baseline GradPlanner in fewer than 50 iterations. It therefore evaluates a selected, more difficult set of goals rather than the full navigation distribution.</p>
-    <h3>Closed-loop navigation</h3>
-    <p>Simulation comparisons examine a U-shaped corridor and cluttered pillars. Both GradPlanner variants succeed in the corridor; adding I2G allows GradPlanner to reach the pillars goal consistently. Real ANYmal-D experiments reproduce a U-shape success for GradPlanner where MPPI fails, and an S-shape case where both succeed.</p>
-  </div>
-</section>
+  <section id="results-simulation" aria-labelledby="simulation-title">
+    <h3 id="simulation-title" class="reading-width">Simulation</h3>
+    <div class="simulation-columns">
+      <section aria-labelledby="open-loop-title">
+        <h4 id="open-loop-title">Open-loop</h4>
+        <p>In open-loop single-shot planning on challenging scenarios, GradPlanner exhibits higher success rates than MPPI and iCEM, even at low iteration budgets. Adding the learned I2G cost component also improves GradPlanner from around 40 iterations onward.</p>
+        <figure>
+          <a href="{{ media }}results.png" aria-label="Open full-resolution planner success-rate plots"><img src="{{ media }}results.png" alt="Left: Planner comparison over iteration budget with default population sizes (MPPI: 512, iCEM: 512, GradPlanner: 20). Right: Comparison over population size at a constant iteration budget of 40." loading="lazy" width="2200" height="874"></a>
+          <figcaption>Left: Planner comparison over iteration budget with default population sizes (MPPI: 512, iCEM: 512, GradPlanner: 20). Right: Comparison over population size at a constant iteration budget of 40.</figcaption>
+        </figure>
+      </section>
+      <section aria-labelledby="closed-loop-title">
+        <h4 id="closed-loop-title">Closed-loop</h4>
+        <p>
+          We compare our method against MPPI in multiple qualitative scenarios. In the case of the U-shape corridor, I2G outperforms MPPI, while in the Pillars scenario, only the GradPlanner with I2G reaches the goal consistently.</p>
+        {% if paper.simulation_clips.size > 0 %}
+          {% include paper-clips.html clips=paper.simulation_clips %}
+        {% else %}
+          <div class="video-placeholder">
+            <p>Closed-loop simulation video will be added here.</p>
+          </div>
+        {% endif %}
+      </section>
+    </div>
+  </section>
 
-<section id="demonstrations" aria-labelledby="demonstrations-title">
-  <h2 id="demonstrations-title">Demonstrations</h2>
-  <div class="demo-group">
-    <h3>Real-world navigation</h3>
-    <p class="reading-width">An ANYmal-D navigates an S-shaped passage. Both MPPI and GradPlanner succeed in this example, matching the simulation behavior.</p>
-    <figure>
-      <a href="{{ media }}real-world.png" aria-label="Open full-resolution real-world comparison"><img src="{{ media }}real-world.png" alt="ANYmal-D S-shaped passage deployment: MPPI above and GradPlanner below, with successful navigation for both." width="2200" height="1091" loading="lazy"></a>
-      <figcaption>S-shape deployment: MPPI (top) and GradPlanner (bottom). These images show example deployments, not a statistical real-world success-rate evaluation.</figcaption>
-    </figure>
-    {% include paper-clips.html clips=paper.real_world_clips %}
-  </div>
-  <div class="demo-group">
-    <h3>Simulation comparisons</h3>
-    <p class="reading-width">The <a href="#paper-content">teaser comparison</a> contrasts a U-shaped corridor and pillars, including MPPI with learned dynamics, MPPI with a constant-velocity model and primitive terrain analysis, and GradPlanner with and without I2G. Separate simulation videos will be added here.</p>
-    {% include paper-clips.html clips=paper.simulation_clips %}
-  </div>
-  <div class="demo-group">
-    <h3>Optimization behavior</h3>
-    <p class="reading-width">For this goal, only the planner using I2G converges within the illustrated optimization run. Intermediate trajectories reveal how the learned cost changes the refinement process.</p>
-    <figure>
-      <a href="{{ media }}optimization.png" aria-label="Open full-resolution optimization trajectories"><img src="{{ media }}optimization.png" alt="Trajectory snapshots without I2G on the left and with I2G on the right. The I2G trajectory reaches the goal at iteration 735; the baseline remains unreached at iteration 1000." width="2200" height="882" loading="lazy"></a>
-      <figcaption>Left: without I2G. Right: with I2G. Color indicates optimization iteration; the start is a red cross and the goal a green circle. This is a qualitative example, separate from the 250-iteration benchmark.</figcaption>
-    </figure>
-    {% include paper-clips.html clips=paper.optimization_clips %}
-  </div>
+  <section id="results-real-world" aria-labelledby="real-world-title">
+    <h3 id="real-world-title" class="reading-width">Real-world Deployment</h3>
+    <p class="reading-width">On a real ANYmal-D robot, we reproduced both GradPlanner and MPPI simulation behavior. On edge on a Jetson Orin, GradPlanner and MPPI run at $\sim 0.45$Hz and $\sim 0.7$Hz, respectively.</p>
+    {% if paper.real_world_clips.size > 0 %}
+      {% include paper-clips.html clips=paper.real_world_clips %}
+    {% else %}
+      <div class="video-placeholder">
+        <p>Real-world deployment video will be added here.</p>
+      </div>
+    {% endif %}
+  </section>
+
+  <section id="results-ablations" aria-labelledby="ablations-title">
+    <h3 id="ablations-title" class="reading-width">Ablations</h3>
+    <div class="ablation-table-scroll" role="region" aria-labelledby="ablations-title" tabindex="0">
+      <table class="ablation-table">
+        <thead>
+          <tr>
+            <th scope="col">Optimizer sensitivity</th>
+            <th scope="col">Cross-optimizer transfer</th>
+            <th scope="col">Cross-terrain transfer</th>
+            <th scope="col">Early-stage guidance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="{{ media }}ablation-sensitivity.png" aria-label="View full-size optimizer sensitivity plot"><img src="{{ media }}ablation-sensitivity.png" alt="Success rates with and without I2G across learning rates, goal randomization, initialization schemes, and learned-cost weights." loading="lazy" width="2200" height="1235"></a></td>
+            <td><a href="{{ media }}ablation-optimizers.png" aria-label="View full-size cross-optimizer transfer plot"><img src="{{ media }}ablation-optimizers.png" alt="Success rates for Adam, RMSProp, and SGD with and without I2G over learning rate and computation budget." loading="lazy" width="2200" height="874"></a></td>
+            <td><a href="{{ media }}ablation-terrain.png" aria-label="View full-size cross-terrain transfer plot"><img src="{{ media }}ablation-terrain.png" alt="Success rate and mean iterations over training epochs when training and testing on default and maze terrains." loading="lazy" width="2200" height="907"></a></td>
+            <td><a href="{{ media }}ablation-early-stage.png" aria-label="View full-size early-stage I2G plot"><img src="{{ media }}ablation-early-stage.png" alt="Success rate and mean iterations when I2G is applied only during the first N of 500 optimization iterations." loading="lazy" width="2200" height="686"></a></td>
+          </tr>
+          <tr>
+            <td>Performance is dependent on the action initialization scheme, but robust to changes in learning rate, initial goal randomization, and learned-cost weight.</td>
+            <td>The success-rate gain from Adam transfers to RMSProp across computation budgets, but the model collapses with SGD.</td>
+            <td>I2G improves relative performance by approximately 30% across terrain type, suggesting that it exploits terrain-invariant features.</td>
+            <td>Applying the I2G loss only for the first N iterations shows that most success-rate gains occur mid-budget, while mean iterations decrease earlier on already.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 </section>
 
 <section id="limitations" aria-labelledby="limitations-title">
   <h2 id="limitations-title">Limitations</h2>
   <div class="reading-width">
-    <p>The planner depends on the accuracy of the learned FDM. I2G is also conditioned on its training-time optimization behavior: changing the action initialization scheme can reduce its benefit. Generating more diverse simulation environments and improving dynamics predictions remain directions for future work.</p>
-    <p>The real-world evidence consists of two example scenarios. On the Jetson Orin deployment reported in the manuscript, GradPlanner runs at approximately 0.45Hz and MPPI at approximately 0.7Hz. Higher success at a fixed iteration budget should therefore not be interpreted as faster execution or as a general navigation guarantee.</p>
+    <p>Generation of diverse simulation environments remains an open problem. As the method relies entirely on the predictions of the FDM, it is required to invest further research into making the model's predictions as accurate as possible.</p>
   </div>
 </section>

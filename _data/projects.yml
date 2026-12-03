@@ -18,13 +18,21 @@
 
 - id: gradient-planner
   order: 10
-  title: Improving autonomous navigation for ANYmal quadruped using a gradient-based planner
+  title: Learning-Based Cost Functions for Improved Autonomous Navigation in Confined Terrains
   label: Semester Project
   status: Paper under review
   featured: true
   media_placeholder: Paper website coming soon
   summary:
     - Continuation of a project from the Spring 2025 Perception and Learning for Robotics class at ETH's Robotic Systems Lab.
+  links:
+    - label: Paper overview
+      url: /research/learning-based-cost-functions/?from=portfolio
+  publication:
+    title: Learning-Based Cost Functions for Improved Autonomous Navigation in Confined Terrains
+    venue: Under review
+    link_label: Paper overview
+    url: /research/learning-based-cost-functions/?from=portfolio
 
 - id: forza-eth
   order: 20
