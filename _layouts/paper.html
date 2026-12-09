@@ -32,12 +32,24 @@
     <main id="paper-content" class="paper-shell">
       {% assign paper = site.data.navigation_paper %}
       <header class="paper-hero">
-        <p class="paper-status">Under review</p>
         <h1>{{ page.title }}</h1>
-        {% if paper.authors.size > 0 %}<p class="paper-authors">{{ paper.authors | join: ' · ' | escape }}</p>{% endif %}
-        {% if paper.affiliations.size > 0 %}<p class="paper-affiliations">{{ paper.affiliations | join: ' · ' | escape }}</p>{% endif %}
+        <p class="paper-status">Under review</p>
+        {% if paper.authors.size > 0 %}
+          <p class="paper-authors">
+            {% for author in paper.authors %}
+              <span><a href="{{ author.url | escape }}">{{ author.name | escape }}</a><sup>{{ author.affiliation }}</sup>{% unless forloop.last %},{% endunless %}</span>
+            {% endfor %}
+          </p>
+        {% endif %}
+        {% if paper.affiliations.size > 0 %}
+          <p class="paper-affiliations">
+            {% for affiliation in paper.affiliations %}
+              <span><sup>{{ forloop.index }}</sup>{{ affiliation | escape }}{% unless forloop.last %},{% endunless %}</span>
+            {% endfor %}
+          </p>
+        {% endif %}
         <div class="paper-actions">
-          <a href="#overview">Watch overview <span aria-hidden="true">↓</span></a>
+          <a href="#overview"><span aria-hidden="true">▶</span> Video</a>
           {% if paper.arxiv_url != empty %}
             <a href="{{ paper.arxiv_url | escape }}">{% include icons/arxiv.svg %} arXiv</a>
           {% else %}
@@ -50,9 +62,6 @@
           {% endif %}
         </div>
       </header>
-      <nav class="paper-nav" aria-label="Paper sections">
-        <a href="#overview">Overview</a><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#results-ablations">Ablations</a><a href="#limitations">Limitations</a>
-      </nav>
       <div class="paper-content">
         {{ content }}
       </div>

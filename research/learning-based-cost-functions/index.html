@@ -17,21 +17,9 @@ narrow and cluttered planning scenarios. In particular, by including the I2G mod
 match simulation results, with the GradPlanner succeeding in the narrow U-shape.</figcaption>
 </figure>
 
-<section id="overview" aria-labelledby="overview-title">
-  <h2 id="overview-title">Video overview</h2>
-  {% if paper.overview_youtube_id != empty %}
-    <iframe class="video-player" src="https://www.youtube-nocookie.com/embed/{{ paper.overview_youtube_id | url_encode }}" title="GradPlanner and I2G — paper video overview" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-  {% else %}
-    <div class="video-placeholder">
-      <img src="{{ media }}teaser.png" alt="" width="2200" height="650" loading="lazy">
-      <p>Overview video will be added here.</p>
-    </div>
-  {% endif %}
-</section>
-
 <section id="abstract" aria-labelledby="abstract-title">
+  <div class="reading-width abstract-frame">
   <h2 id="abstract-title">Abstract</h2>
-  <div class="reading-width">
     <p>Navigation through confined terrains, such as narrow corridors or cluttered environments, poses a significant challenge for trajectory planners. Both gradient- and sampling-based planners depend on carefully tuned, terrain-aware cost functions to avoid local minima. However, designing such terms manually is brittle, environment-specific, and hard to scale.</p>
     <p>In this work, we present a gradient-based planner that backpropagates through a learned, differentiable Forward Dynamics Model (FDM) to optimize finite-horizon action sequences for a legged robot. To reduce sensitivity to local minima without manual cost design, we introduce an Iterations-to-go (<em>I2G</em>) model, a small neural network that predicts the number of solver iterations remaining until successful convergence, given the initial trajectory, a height scan, and the goal. We use <em>I2G</em> as an auxiliary objective and differentiate it with respect to the action sequence, providing a geometry-conditioned optimization signal. <em>I2G</em> is trained without manual labels, but rather, they are automatically derived from the planner's optimization traces.</p>
     <p>On simulation and real-world datasets, our method improves open-loop success on hard-to-reach goals by up to 54% over Model Predictive Path Integral Control (MPPI) and up to 26% over the improved Cross Entropy Method (iCEM) at a 250-iteration budget. In closed-loop simulation deployment in confined scenarios, the <em>GradPlanner</em> with <em>I2G</em> outperforms MPPI. We additionally verify this behavior on a real robot in two example scenarios. Our results suggest that optimizer-derived self-supervision is a viable and principled alternative to hand-crafted cost engineering in confined terrain navigation.</p>
@@ -42,6 +30,18 @@ match simulation results, with the GradPlanner succeeding in the narrow U-shape.
       <li><strong>Evaluation in simulation and on hardware:</strong> Benchmarking against SOTA sampling-based methods, showing superior open-loop performance by up to 54% (MPPI) and 26% (iCEM), with improved performance in closed-loop navigation within selected challenging, confined scenarios, including real-world examples with on-edge deployment.</li>
     </ul>
   </div>
+</section>
+
+<section id="overview" class="reading-width" aria-labelledby="overview-title">
+  <h2 id="overview-title">Video overview</h2>
+  {% if paper.overview_youtube_id != empty %}
+    <iframe class="video-player" src="https://www.youtube-nocookie.com/embed/{{ paper.overview_youtube_id | url_encode }}" title="GradPlanner and I2G — paper video overview" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  {% else %}
+    <div class="video-placeholder">
+      <img src="{{ media }}teaser.png" alt="" width="2200" height="650" loading="lazy">
+      <p>Overview video will be added here.</p>
+    </div>
+  {% endif %}
 </section>
 
 <section id="method" aria-labelledby="method-title">

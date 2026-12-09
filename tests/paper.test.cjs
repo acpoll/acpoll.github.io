@@ -76,6 +76,10 @@ const title = 'Learning-Based Cost Functions for Improved Autonomous Navigation 
 assert.ok(!html.includes('site-header') && !html.includes('site-footer'));
 assert.match(html, /data-paper-return hidden/);
 assert.match(html, /href="\/#gradient-planner"/);
+assert.match(html, /<h1>[^<]+<\/h1>\s*<p class="paper-status">Under review<\/p>/);
+assert.match(html, /href="#overview">[^\n]+ Video<\/a>/);
+assert.match(html, /class="teaser"[\s\S]*id="abstract"[\s\S]*id="overview"[\s\S]*id="method"[\s\S]*id="results"[\s\S]*id="limitations"/);
+assert.ok(!html.includes('class="paper-nav"'));
 assert.match(html, /arXiv <span>— coming soon/);
 assert.match(html, /<span class="resource-pending">[\s\S]*?Code <span>— coming soon<\/span><\/span>/);
 assert.match(html, /src="https:\/\/www.youtube-nocookie.com\/embed\/LRpyznBYqYU"/);

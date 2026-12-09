@@ -1,6 +1,26 @@
 # Leave empty until the public details and video IDs are ready.
-authors: []
-affiliations: []
+authors:
+  - name: A. Pollak
+    affiliation: 1
+    url: https://acpoll.github.io/
+  - name: F. Hübel
+    affiliation: 1
+    url: https://fhuebel.com/
+  - name: P. Roth
+    affiliation: 1
+    url: https://pascal-roth.github.io/
+  - name: J. Frey
+    affiliation: 2
+    url: https://jonasfrey96.github.io/
+  - name: C. Cadena
+    affiliation: 1
+    url: https://cesarcadena.ethz.ch/
+  - name: M. Hutter
+    affiliation: 1
+    url: https://rsl.ethz.ch/the-lab/people/person-detail.hutter.html
+affiliations:
+  - ETH Zurich
+  - Stanford University
 arxiv_url: ""
 github_url: ""
 overview_youtube_id: "LRpyznBYqYU"
