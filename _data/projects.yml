@@ -22,7 +22,11 @@
   label: Semester Project
   status: Paper under review
   featured: true
-  media_placeholder: Paper website coming soon
+  images:
+    - src: /assets/papers/learning-based-cost-functions/teaser.png
+      alt: Simulation and real-world comparisons of GradPlanner and MPPI in confined terrain
+      display: contain
+      link: /research/learning-based-cost-functions/?from=portfolio
   summary:
     - Continuation of a project from the Spring 2025 Perception and Learning for Robotics class at ETH's Robotic Systems Lab.
   links:

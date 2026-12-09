@@ -19,11 +19,13 @@ authors:
     affiliation: 1
     url: https://rsl.ethz.ch/the-lab/people/person-detail.hutter.html
 affiliations:
-  - ETH Zurich
+  - ETH Zürich
   - Stanford University
 arxiv_url: ""
 github_url: ""
 overview_youtube_id: "LRpyznBYqYU"
 # Each clip accepts youtube_id, title, and caption (including playback speed).
-real_world_clips: []
-simulation_clips: []
+real_world_clips:
+  - youtube_id: "8QTtRelN-DQ"
+simulation_clips:
+  - youtube_id: "Dt_iKoNbxBQ"
