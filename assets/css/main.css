@@ -1,6 +1,6 @@
 :root {
-  --paper: #f2efe7;
-  --paper-bright: #faf8f2;
+  --paper: #ffffff;
+  --paper-bright: #ffffff;
   --ink: #17201d;
   --muted: #65706b;
   --line: #c8cdc7;
@@ -30,15 +30,6 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-body::before {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-image: radial-gradient(rgba(23, 32, 29, 0.035) 0.7px, transparent 0.7px);
-  background-size: 8px 8px;
-  content: "";
-  pointer-events: none;
-}
 
 img {
   display: block;
@@ -104,7 +95,7 @@ h3 {
   top: 0;
   z-index: 20;
   border-bottom: 1px solid rgba(23, 32, 29, 0.16);
-  background: rgba(242, 239, 231, 0.94);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(12px);
 }
 
@@ -385,7 +376,7 @@ h3 {
   min-height: 260px;
   max-height: 400px;
   object-fit: cover;
-  filter: saturate(0.82) contrast(0.98);
+  filter: saturate(0.82);
 }
 
 .project__media--contain img {
