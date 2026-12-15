@@ -26,17 +26,17 @@
     - src: /assets/papers/learning-based-cost-functions/teaser.png
       alt: Simulation and real-world comparisons of GradPlanner and MPPI in confined terrain
       display: contain
-      link: /research/learning-based-cost-functions/?from=portfolio
+      link: /research/learning-based-cost-functions/
   summary:
     - Continuation of a project from the Spring 2025 Perception and Learning for Robotics class at ETH's Robotic Systems Lab.
   links:
     - label: Paper overview
-      url: /research/learning-based-cost-functions/?from=portfolio
+      url: /research/learning-based-cost-functions/
   publication:
     title: Learning-Based Cost Functions for Improved Autonomous Navigation in Confined Terrains
     venue: Under review
     link_label: Paper overview
-    url: /research/learning-based-cost-functions/?from=portfolio
+    url: /research/learning-based-cost-functions/
 
 - id: forza-eth
   order: 20

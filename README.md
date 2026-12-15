@@ -9,7 +9,7 @@ A lightweight Jekyll portfolio deployed with GitHub Pages. Profile details and h
 - Images crop to fill their card by default. Add `display: contain` to show a complete logo or diagram in the standard media box, or `display: compact` for a small contained mark.
 - Add `youtube_id` to a linked image to turn it into a click-to-load YouTube player. The image remains the no-JavaScript fallback link.
 - Add a selective project detail as Markdown in `_projects/<slug>.md` with `title`, `description`, `label`, and optional `links` front matter. Add its generated `/work/<slug>/` URL to the corresponding `detail_url` in `_data/projects.yml`.
-- Future standalone paper overviews use `layout: paper`. A clean paper URL has no portfolio chrome; links from the homepage may append `?from=portfolio` to show the contextual return link.
+- The paper page in `research/learning-based-cost-functions/` is a standalone page based on the [Nerfies template](https://github.com/nerfies/nerfies.github.io) (CC BY-SA 4.0; keep the footer credit). Its CSS and JavaScript live in its own `static/` folder; authors, links, and video IDs live in `_data/navigation_paper.yml`.
 
 Empty `email` and `cv_url` values are automatically hidden.
 

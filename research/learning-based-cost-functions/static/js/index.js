@@ -1,12 +1,15 @@
-(function () {
-  var returnLink = document.querySelector('[data-paper-return]');
-  var url = new URL(window.location.href);
-  if (returnLink && url.searchParams.get('from') === 'portfolio') {
-    returnLink.hidden = false;
-    url.searchParams.delete('from');
-    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
-  }
+// Navbar burger from the Nerfies template. Its carousel and interpolation
+// demos are not used on this page.
+document.querySelectorAll('.navbar-burger').forEach(function (burger) {
+  burger.addEventListener('click', function () {
+    var open = burger.classList.toggle('is-active');
+    document.querySelector('.navbar-menu').classList.toggle('is-active', open);
+    burger.setAttribute('aria-expanded', String(open));
+  });
+});
 
+// Open figures in a pop-up viewer; without JavaScript the links open the image.
+(function () {
   var viewer = document.querySelector('[data-image-viewer]');
   if (!viewer || typeof viewer.showModal !== 'function') return;
 
@@ -14,7 +17,7 @@
   var closeButton = viewer.querySelector('button');
   var opener;
 
-  document.querySelectorAll('.paper-content a[href]').forEach(function (link) {
+  document.querySelectorAll('a[href]').forEach(function (link) {
     var thumbnail = link.querySelector('img');
     var target = new URL(link.href);
     if (!thumbnail || (!/\.(png|jpe?g|webp|svg|gif|avif)$/i.test(target.pathname) && !target.href.startsWith('data:image/'))) return;

@@ -3,8 +3,8 @@ import fs from 'node:fs';
 
 const html = fs.readFileSync('exports/learning-based-cost-functions-review.html', 'utf8');
 assert.ok(html.includes('<style>') && html.includes('viewer.showModal()'));
-assert.ok(!/<aside[^>]*data-paper-return/.test(html));
-assert.ok(!/<iframe|(?:src|href)="\/(?!\/)/.test(html));
+assert.ok(!html.includes('<nav class="navbar"'));
+assert.ok(!/<iframe|(?:src|href)="(?:\/(?!\/)|\.\/)/.test(html));
 assert.ok(html.includes('https://www.youtube.com/watch?v=LRpyznBYqYU'));
 const figures = [...html.matchAll(/<a href="(data:image\/[^\"]+)"[^>]*>\s*<img src="([^\"]+)"/g)];
 assert.ok(figures.length >= 7);
